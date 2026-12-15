@@ -1,0 +1,182 @@
+/* ==========================================================
+   Stylesheet Terpisah - Catatan Keuangan Pribadi
+   ========================================================== */
+
+:root {
+    --bg-halaman: #f4f7f5;
+    --bg-kartu: #ffffff;
+    --teks-utama: #13221c;
+    --teks-redup: #5f7068;
+    --aksen-utama: #0f766e;
+    --aksen-hover: #115e59;
+    --aksen-lembut: #e6f4f1;
+    --warna-masuk: #15803d;
+    --bg-masuk: #dcfce7;
+    --warna-keluar: #b91c1c;
+    --bg-keluar: #fee2e2;
+    --garis-batas: #e2e8e5;
+    --bayangan-kartu: 0 10px 25px -12px rgba(19, 34, 28, 0.12);
+    --radius-kartu: 16px;
+}
+
+/* INPUT/OUTPUT: Mengatur latar belakang dan warna teks utama halaman */
+body {
+    background-color: var(--bg-halaman);
+    color: var(--teks-utama);
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header / navbar */
+.navbar-keuangan {
+    background-color: var(--bg-kartu);
+    border-bottom: 1px solid var(--garis-batas);
+    box-shadow: 0 2px 10px rgba(19, 34, 28, 0.04);
+}
+
+.brand-badge {
+    background-color: var(--aksen-lembut);
+    color: var(--aksen-utama);
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 6px 10px;
+}
+
+/* Kartu & statistik saldo */
+.card,
+.kartu-keuangan {
+    background-color: var(--bg-kartu);
+    border: 1px solid var(--garis-batas) !important;
+    border-radius: var(--radius-kartu) !important;
+    box-shadow: var(--bayangan-kartu) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kartu-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -12px rgba(19, 34, 28, 0.16) !important;
+}
+
+.label-stat {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--teks-redup);
+}
+
+.nilai-stat {
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.nilai-masuk {
+    color: var(--warna-masuk);
+}
+
+.nilai-keluar {
+    color: var(--warna-keluar);
+}
+
+.nilai-saldo {
+    color: var(--aksen-utama);
+}
+
+/* Input & tombol */
+.form-control,
+.form-select {
+    border-color: #d3ddd8;
+    border-radius: 10px;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.92rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--aksen-utama);
+    box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.16);
+}
+
+.btn-primary {
+    background-color: var(--aksen-utama);
+    border-color: var(--aksen-utama);
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.55rem 1rem;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--aksen-hover);
+    border-color: var(--aksen-hover);
+}
+
+/* Tabel transaksi */
+.table-keuangan thead th {
+    background-color: #f8faf9;
+    color: var(--teks-redup);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--garis-batas);
+    padding: 0.85rem 0.9rem;
+}
+
+.table-keuangan tbody td {
+    padding: 0.85rem 0.9rem;
+    vertical-align: middle;
+    border-color: #edf2ef;
+}
+
+.table-keuangan tbody tr:hover {
+    background-color: #f9fcfa;
+}
+
+.badge-masuk {
+    background-color: var(--bg-masuk);
+    color: var(--warna-masuk);
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.35em 0.75em;
+}
+
+.badge-keluar {
+    background-color: var(--bg-keluar);
+    color: var(--warna-keluar);
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.35em 0.75em;
+}
+
+/* Panel Gemini (Analisis & Chat) */
+.panel-gemini {
+    background: linear-gradient(180deg, #ffffff 0%, #f7fbf9 100%);
+    border-left: 4px solid var(--aksen-utama) !important;
+}
+
+.bubble-user {
+    background-color: var(--aksen-utama);
+    color: #ffffff;
+    border-radius: 14px 14px 4px 14px;
+    padding: 0.65rem 0.9rem;
+}
+
+.bubble-gemini {
+    background-color: #eef3f0;
+    color: var(--teks-utama);
+    border-radius: 14px 14px 14px 4px;
+    padding: 0.65rem 0.9rem;
+}
+
+@media (max-width: 576px) {
+    .nilai-stat {
+        font-size: 1.2rem;
+    }
+
+    .card-body {
+        padding: 1.15rem !important;
+    }
+}
